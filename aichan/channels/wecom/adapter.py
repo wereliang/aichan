@@ -124,6 +124,7 @@ class WeComAdapter(ChannelAdapter):
             user_id=user_id,
             content=content,
             raw_msg_id=msg_id,
+            model=self._cfg.model,
         )
 
         await self._handle_stream_reply(frame, message)
@@ -248,6 +249,7 @@ class WeComAdapter(ChannelAdapter):
             content="",
             raw_msg_id=msg_id,
             images=[data_uri],
+            model=self._cfg.model,
         )
 
         await self._handle_stream_reply(frame, message)
@@ -291,6 +293,7 @@ class WeComAdapter(ChannelAdapter):
             content=content,
             raw_msg_id=msg_id,
             images=images,
+            model=self._cfg.model,
         )
 
         await self._handle_stream_reply(frame, message)

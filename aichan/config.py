@@ -41,8 +41,15 @@ class WeComConfig(BaseModel):
     model: str | None = None
 
 
+class FeishuConfig(BaseModel):
+    app_id: str
+    app_secret: str
+    model: str | None = None
+
+
 class ChannelsConfig(BaseModel):
     wecom: WeComConfig | None = None
+    feishu: FeishuConfig | None = None
 
 
 class AppConfig(BaseModel):

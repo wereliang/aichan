@@ -40,6 +40,7 @@ class MessageRouter:
             agent_resp = await self._agent.chat(
                 user_message=message.content,
                 session_id=agent_session_id,
+                model=message.model,
                 images=message.images or None,
             )
         except AgentError:
@@ -77,6 +78,7 @@ class MessageRouter:
             async for chunk in self._agent.chat_stream(
                 user_message=message.content,
                 session_id=agent_session_id,
+                model=message.model,
                 images=message.images or None,
             ):
                 last_session_id = chunk.session_id

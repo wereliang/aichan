@@ -36,6 +36,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     if cfg.channels.wecom:
         adapter = WeComAdapter(cfg.channels.wecom, router)
         adapters.append(adapter)
+    if cfg.channels.feishu:
+        from aichan.channels.feishu.adapter import FeishuAdapter
+        adapter = FeishuAdapter(cfg.channels.feishu, router)
+        adapters.append(adapter)
 
     for adapter in adapters:
         await adapter.start()

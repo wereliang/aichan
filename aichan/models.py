@@ -25,6 +25,7 @@ class StandardMessage(BaseModel):
     msg_type: MessageType = MessageType.TEXT
     raw_msg_id: str
     images: list[str] = []
+    model: str | None = None
 
 
 class AgentResponse(BaseModel):

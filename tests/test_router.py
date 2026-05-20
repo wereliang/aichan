@@ -43,7 +43,7 @@ async def test_handle_new_session(
     reply = await router.handle(_make_message())
 
     assert reply == "Hello!"
-    mock_agent.chat.assert_called_once_with(user_message="Hi", session_id=None, images=None)
+    mock_agent.chat.assert_called_once_with(user_message="Hi", session_id=None, model=None, images=None)
 
     session = await store.get(ChannelType.WECOM, "bot1", "user1")
     assert session is not None
@@ -60,7 +60,7 @@ async def test_handle_existing_session(
     await router.handle(_make_message())
 
     mock_agent.chat.assert_called_once_with(
-        user_message="Hi", session_id="echo:existing", images=None
+        user_message="Hi", session_id="echo:existing", model=None, images=None
     )
 
 
